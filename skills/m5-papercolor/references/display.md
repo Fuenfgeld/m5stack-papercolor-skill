@@ -77,6 +77,8 @@ Checked by eye on the panel:
 
 The built-in fonts are not anti-aliased, which is what this panel needs.
 
+Larger fonts in M5GFX, taken from the library sources and not checked by eye: `FreeSansBold18pt7b`, `DejaVu40`, `DejaVu56`, `DejaVu72`, and the digit fonts `Font7` and `Font8`. `setTextSize()` scales the glyph bitmaps. These fonts cover ASCII only, so there is no degree sign: draw a small circle.
+
 ## Host-side images
 
 `assets/host` converts any image to the panel format. See `push-api.md` for the file format and the main `SKILL.md` for which conversion suits which content.

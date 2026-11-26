@@ -15,12 +15,17 @@ Both ports use the same clock pins, so one side must stop before the other start
 M5.Mic.end();
 M5.Speaker.begin();
 M5.Speaker.setVolume(255);          // 0..255
-M5.Speaker.tone(880, 300);
+delay(400);                         // silent start, see below
+M5.Speaker.tone(880, 300);          // returns at once
+while (M5.Speaker.isPlaying()) delay(10);
+delay(60);                          // let the last samples leave the buffer
 
 M5.Speaker.end();                   // also cuts codec power (GPIO 45)
 M5.Mic.begin();
 M5.Mic.record(buffer, samples, 16000);
 ```
+
+`M5.begin()` starts neither side. `tone()` and `record()` start their own side if needed. In a firmware that must stay responsive, replace the delays with a small state machine: warm up, play, wait out the tail, stop.
 
 ## What to get right
 

@@ -8,6 +8,8 @@ Working code for everything here: `assets/firmware/buttons-sensors`.
 
 `M5.BtnPWR` is read through the power chip, not a GPIO, so expect click and hold events only. Its double click powers the board off and a long press was not tested.
 
+`wasPressed()` fires on the press and `wasClicked()` only after release, so use `wasPressed()` for instant feedback. Buttons are sampled in `M5.update()`: a tap that falls entirely inside a blocking call, such as the 0.25 s of `display()`, can be missed.
+
 Buttons keep working during a display refresh. Because any visible reaction costs 15 s, acknowledge a press with an LED or a sound first.
 
 ## RGB LEDs
@@ -43,6 +45,7 @@ bool lost = M5.Rtc.getVoltLow(); // true after the clock lost power
 - The clock arrived with a plausible time that was more than two minutes wrong. "Valid and no low-voltage flag" does not mean correct: set it from NTP or the host.
 - Once set it matched the host to the second over 7 minutes and survived resets and reflashes.
 - Keeping time through a full power-off was not tested.
+- The example's `rtc_clock.cpp` falls back to the firmware build time when the clock is invalid, and `main.cpp` has a `settime` serial command.
 
 ## Battery
 
@@ -54,6 +57,7 @@ int pct = M5.Power.getBatteryLevel();
 - Readings jitter by about ±10 mV.
 - On USB the voltage climbs as the battery charges, so the percentage is meaningless there.
 - Charging state cannot be read on this board; `isCharging()` always returns 0. A rising voltage is the only sign.
+- `M5.Power.getVBUSVoltage()` read about 4.9 V on USB, so it can tell USB power from battery. Its value on battery was not checked.
 - Prefer M5Unified's power API. The standalone M5PM1 library rewrites the chip's I2C settings in `begin()`.
 
 ## Logging

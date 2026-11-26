@@ -81,6 +81,8 @@ lib_deps =
   M5GFX = https://github.com/m5stack/M5GFX#28d47949bdc84f30881623476f555398e2194313
 ```
 
+The build reports about 6.5 MB of flash: that is the app partition of `default_16MB.csv`, not the chip size.
+
 Tested with PlatformIO Core 6.2.0. `espressif32 @ 6.12.0` means Arduino core 2.0.17 on ESP-IDF 4.4, so I2S uses the legacy `driver/i2s.h` API. The pinned commits are M5Unified 0.3.0 and M5GFX 0.3.0. `M5.getBoard()` returns `board_M5PaperColor`.
 
 ## Power button
