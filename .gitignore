@@ -1,0 +1,16 @@
+.pio/
+.pio-cache/
+.env
+**/secrets.h
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+*.bin
+*.wav
+*.csv
+*.log
+out/
